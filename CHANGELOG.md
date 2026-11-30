@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.10](https://github.com/crimx/export-size-svg/compare/v0.0.9...v0.0.10) (2026-11-30)
+
+### Bug Fixes
+
+* **bundle:** ignore unused external import warnings ([03f57c2](https://github.com/crimx/export-size-svg/commit/03f57c2a6d1c6844ef84cfbfc25a296f18f766f4))
 ## [0.0.9](https://github.com/crimx/export-size-svg/compare/v0.0.8...v0.0.9) (2026-11-23)
 
 ### Features
