@@ -45,9 +45,7 @@ export default defineConfig({
       title: "Utils",
       externals: ["./core"],
       externalSymbols: ["sharedHelper"],
-      exports: [
-        { title: "helper", code: `export { helper } from "./src"` },
-      ],
+      exports: [{ title: "helper", code: `export { helper } from "./src"` }],
     },
   ],
 });
@@ -62,10 +60,12 @@ npx export-size-svg --out ./docs/images
 ### Usage in package
 
 1. Install the package:
+
    ```bash
    npm install export-size-svg --save-dev
    ```
 2. package.json:
+
    ```json
    {
      "scripts": {
