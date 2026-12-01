@@ -56,10 +56,10 @@
     "typedoc": "^0.28.20"
   },
   "dependencies": {
-    "esbuild": "^0.28.1",
+    "esbuild": "^0.28.2",
     "gzip-size": "^7.0.0",
-    "pretty-bytes": "^7.1.1",
-    "rollup": "^4.62.3",
+    "pretty-bytes": "^7.2.0",
+    "rollup": "^4.68.9",
     "sade": "^1.8.1"
   }
 }
