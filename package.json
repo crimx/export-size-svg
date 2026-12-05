@@ -22,7 +22,7 @@
     "lint:fix": "biome check --write",
     "lint:ci": "biome ci",
     "demo": "node ./lib/cli.mjs",
-    "docs": "typedoc --options typedoc.json && biome format --write --config-path=biome.docs.json --files-ignore-unknown=true docs",
+    "docs": "typedoc --options typedoc.json && biome format --write --config-path=biome.docs.json docs",
     "release": "commit-and-tag-version"
   },
   "keywords": [
