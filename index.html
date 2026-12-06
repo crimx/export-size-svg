@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="IE=edge">
-    <title>export-size-svg - v0.0.10</title>
+    <title>export-size-svg - v0.1.0</title>
     <meta name="description" content="Documentation for export-size-svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="assets/style.css">
@@ -22,7 +22,7 @@
     </script>
     <header class="tsd-page-toolbar">
       <div class="tsd-toolbar-contents container">
-        <a href="index.html" class="title">export-size-svg - v0.0.10</a>
+        <a href="index.html" class="title">export-size-svg - v0.1.0</a>
         <div id="tsd-toolbar-links"></div>
         <button id="tsd-search-trigger" class="tsd-widget" aria-label="Search">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -56,7 +56,7 @@
     <div class="container container-main">
       <div class="col-content">
         <div class="tsd-page-title">
-          <h1>export-size-svg - v0.0.10</h1>
+          <h1>export-size-svg - v0.1.0</h1>
         </div>
         <div class="tsd-panel tsd-typography">
           <h1 id="export-size-svg" class="tsd-anchor-link">
@@ -64,7 +64,7 @@
               ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
             >
           </h1>
-          <p>Generate SVG charts of minimized sizes for selected exports.</p>
+          <p>Generate SVG bar charts of minified, gzipped sizes for selected JavaScript and TypeScript exports.</p>
           <p>
             <a href="https://crimx.github.io/export-size-svg/"
               ><img src="https://img.shields.io/badge/Docs-read-%23fdf9f5" alt="Docs"></a
@@ -89,59 +89,288 @@
               ><img src="https://embrajs.github.io/reactivity/assets/export-size.svg" alt="@embra/reactivity"></a
             >
           </p>
-          <h2 id="usage" class="tsd-anchor-link">
-            Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"
+          <h2 id="quick-start" class="tsd-anchor-link">
+            Quick Start<a href="#quick-start" aria-label="Permalink" class="tsd-anchor-icon"
               ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
             >
           </h2>
-          <p>Add a <code>.export-size-svg.mjs</code> configuration file to your project root.</p>
+          <p>Install as a dev dependency (or run directly with <code>npx</code>):</p>
           <pre
-          ><code class="javascript"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">defineConfig</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;export-size-svg&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-0">default</span><span class="hl-1"> </span><span class="hl-4">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-2">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Total&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export * from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Core&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export { hello } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Total without Core&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export * from &quot;./src&quot;`</span><span class="hl-1">, </span><span class="hl-2">externals:</span><span class="hl-1"> [</span><span class="hl-3">&quot;./core&quot;</span><span class="hl-1">] },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">});</span>
+          ><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-3">--save-dev</span><span class="hl-1"> </span><span class="hl-2">export-size-svg</span>
 </code><button type="button">Copy</button></pre>
 
-          <p>You can also organize exports into 1-level groups:</p>
+          <p>Create <code>.export-size-svg.mjs</code> in your project root:</p>
           <pre
-          ><code class="javascript"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">defineConfig</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;export-size-svg&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-0">default</span><span class="hl-1"> </span><span class="hl-4">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-2">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Total&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export * from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    {</span><br/><span class="hl-1">      </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Core&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-2">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">        { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;hello&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export { hello } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">        { </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;world&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export { world } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">      ],</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">    {</span><br/><span class="hl-1">      </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;Utils&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-2">externals:</span><span class="hl-1"> [</span><span class="hl-3">&quot;./core&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-2">externalSymbols:</span><span class="hl-1"> [</span><span class="hl-3">&quot;sharedHelper&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-2">exports:</span><span class="hl-1"> [{ </span><span class="hl-2">title:</span><span class="hl-1"> </span><span class="hl-3">&quot;helper&quot;</span><span class="hl-1">, </span><span class="hl-2">code:</span><span class="hl-1"> </span><span class="hl-3">`export { helper } from &quot;./src&quot;`</span><span class="hl-1"> }],</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">});</span>
+          ><code class="javascript"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">defineConfig</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&quot;export-size-svg&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">export</span><span class="hl-1"> </span><span class="hl-4">default</span><span class="hl-1"> </span><span class="hl-0">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;my-lib&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-5">out:</span><span class="hl-1"> </span><span class="hl-2">&quot;./docs/images&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-5">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Total&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export * from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Core&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { hello } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Total without Core&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export * from &quot;./src&quot;`</span><span class="hl-1">, </span><span class="hl-5">externals:</span><span class="hl-1"> [</span><span class="hl-2">&quot;./core&quot;</span><span class="hl-1">] },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">});</span>
 </code><button type="button">Copy</button></pre>
 
-          <h3 id="usage-in-cli" class="tsd-anchor-link">
-            Usage in CLI<a href="#usage-in-cli" aria-label="Permalink" class="tsd-anchor-icon"
+          <p>Run the CLI:</p>
+          <pre
+          ><code class="bash"><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">export-size-svg</span>
+</code><button type="button">Copy</button></pre>
+
+          <p>Or add a script to <code>package.json</code>:</p>
+          <pre
+          ><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-6">&quot;scripts&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-6">&quot;export-size&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;export-size-svg&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+          <p>
+            The command prints gzipped and raw minified sizes to the terminal and writes the chart to
+            <code>./docs/images/export-size.svg</code> (or <code>./export-size.svg</code> when <code>out</code> is
+            omitted).
+          </p>
+          <h2 id="configuration" class="tsd-anchor-link">
+            Configuration<a href="#configuration" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h2>
+          <h3 id="grouping-exports" class="tsd-anchor-link">
+            Grouping Exports<a href="#grouping-exports" aria-label="Permalink" class="tsd-anchor-icon"
               ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
             >
           </h3>
+          <p>
+            Organize related exports into 1-level groups. Grouped entries render under a section heading with branch
+            connectors in the SVG and indented sections in terminal output.
+          </p>
           <pre
-          ><code class="bash"><span class="hl-4">npx</span><span class="hl-1"> </span><span class="hl-3">export-size-svg</span><span class="hl-1"> </span><span class="hl-5">--out</span><span class="hl-1"> </span><span class="hl-3">./docs/images</span>
+          ><code class="javascript"><span class="hl-4">import</span><span class="hl-1"> { </span><span class="hl-5">defineConfig</span><span class="hl-1"> } </span><span class="hl-4">from</span><span class="hl-1"> </span><span class="hl-2">&quot;export-size-svg&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">export</span><span class="hl-1"> </span><span class="hl-4">default</span><span class="hl-1"> </span><span class="hl-0">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-5">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Total&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export * from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    {</span><br/><span class="hl-1">      </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Core&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">        { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;hello&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { hello } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">        { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;world&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { world } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">      ],</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">    {</span><br/><span class="hl-1">      </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;Utils&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">externals:</span><span class="hl-1"> [</span><span class="hl-2">&quot;./core&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-5">externalSymbols:</span><span class="hl-1"> [</span><span class="hl-2">&quot;sharedHelper&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-5">exports:</span><span class="hl-1"> [{ </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;helper&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { helper } from &quot;./src&quot;`</span><span class="hl-1"> }],</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">});</span>
 </code><button type="button">Copy</button></pre>
 
-          <h3 id="usage-in-package" class="tsd-anchor-link">
-            Usage in package<a href="#usage-in-package" aria-label="Permalink" class="tsd-anchor-icon"
+          <p>
+            <code>externals</code> and <code>externalSymbols</code> defined on a group apply to every entry in that
+            group and merge with any entry-level settings.
+          </p>
+          <h3 id="excluding-modules-and-shared-symbols" class="tsd-anchor-link">
+            Excluding Modules and Shared Symbols<a
+              href="#excluding-modules-and-shared-symbols"
+              aria-label="Permalink"
+              class="tsd-anchor-icon"
               ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
             >
           </h3>
-          <ol>
+          <p>When measuring an export's incremental cost, you can exclude dependencies at two levels:</p>
+          <ul>
             <li>
-              <p>Install the package:</p>
-              <pre
-              ><code class="bash"><span class="hl-4">npm</span><span class="hl-1"> </span><span class="hl-3">install</span><span class="hl-1"> </span><span class="hl-3">export-size-svg</span><span class="hl-1"> </span><span class="hl-5">--save-dev</span>
-</code><button type="button">Copy</button></pre>
+              <strong><code>externals</code></strong>: Module specifiers passed to esbuild's
+              <code>external</code> option (for example, peer dependencies like <code>&quot;react&quot;</code> or an
+              internal module like <code>&quot;./core&quot;</code>). To exclude dependencies across all entries, set
+              <code>esbuildOptions.external</code>.
             </li>
             <li>
-              <p>package.json:</p>
-              <pre
-              ><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-6">&quot;scripts&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-6">&quot;export-size&quot;</span><span class="hl-1">: </span><span class="hl-3">&quot;export-size-svg --out ./docs/images&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
-</code><button type="button">Copy</button></pre>
+              <strong><code>externalSymbols</code></strong>: Top-level variable, function, or class names (<code
+                >string | RegExp</code
+              >) rewritten as external imports before Rollup tree-shaking. Use this when shared helpers live in the same
+              module or bundled file and cannot be excluded by path alone.
             </li>
-          </ol>
+          </ul>
+          <pre
+          ><code class="javascript"><span class="hl-4">export</span><span class="hl-1"> </span><span class="hl-4">default</span><span class="hl-1"> </span><span class="hl-0">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-5">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    {</span><br/><span class="hl-1">      </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;parse&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { parse } from &quot;./src&quot;`</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">externals:</span><span class="hl-1"> [</span><span class="hl-2">&quot;./runtime&quot;</span><span class="hl-1">],</span><br/><span class="hl-1">      </span><span class="hl-5">externalSymbols:</span><span class="hl-1"> [</span><span class="hl-2">&quot;sharedHelper&quot;</span><span class="hl-1">,</span><span class="hl-7"> /</span><span class="hl-8">^</span><span class="hl-7">internal_/</span><span class="hl-1">],</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+          <h3 id="customizing-the-svg-card" class="tsd-anchor-link">
+            Customizing the SVG Card<a href="#customizing-the-svg-card" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h3>
+          <p>Control the card title, width, bar scale, and colors through <code>title</code> and <code>svg</code>:</p>
+          <pre
+          ><code class="javascript"><span class="hl-4">export</span><span class="hl-1"> </span><span class="hl-4">default</span><span class="hl-1"> </span><span class="hl-0">defineConfig</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;my-lib&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-5">exports:</span><span class="hl-1"> [</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;*&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export * from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">    { </span><span class="hl-5">title:</span><span class="hl-1"> </span><span class="hl-2">&quot;hello&quot;</span><span class="hl-1">, </span><span class="hl-5">code:</span><span class="hl-1"> </span><span class="hl-2">`export { hello } from &quot;./src&quot;`</span><span class="hl-1"> },</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">  </span><span class="hl-5">svg:</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">baselineSize:</span><span class="hl-1"> </span><span class="hl-9">1000</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">cardWidth:</span><span class="hl-1"> </span><span class="hl-9">350</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-5">theme:</span><span class="hl-1"> {</span><br/><span class="hl-1">      </span><span class="hl-5">titleColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#bd93f9f5&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">groupTitleColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#bd93f9f5&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">textColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#f8f8f2&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">progressColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#bd93f9&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">progressTrackColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#bd93f934&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">      </span><span class="hl-5">backgroundColor:</span><span class="hl-1"> </span><span class="hl-2">&quot;#282a36&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    },</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+          <ul>
+            <li>
+              <code>baselineSize</code>: Byte count corresponding to a full-width progress bar. Defaults to the largest
+              measured gzipped size across all entries.
+            </li>
+            <li><code>cardWidth</code>: SVG width in pixels. Defaults to <code>300</code>.</li>
+            <li>
+              <code>theme</code>: All color fields are optional; <code>groupTitleColor</code> defaults to
+              <code>titleColor</code>.
+            </li>
+          </ul>
+          <h2 id="cli" class="tsd-anchor-link">
+            CLI<a href="#cli" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h2>
+          <pre><code class="bash"><span class="hl-0">export-size-svg</span><span class="hl-1"> [options]</span>
+</code><button type="button">Copy</button></pre>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>-c, --config &lt;path&gt;</code></td>
+                <td>Path to the configuration file.</td>
+                <td><code>.export-size-svg.mjs</code></td>
+              </tr>
+              <tr>
+                <td><code>-o, --out &lt;path&gt;</code></td>
+                <td>
+                  Output directory (writes <code>&lt;dir&gt;/export-size.svg</code>) or explicit <code>.svg</code> file
+                  path. Overrides <code>out</code> in config.
+                </td>
+                <td><code>./export-size.svg</code></td>
+              </tr>
+              <tr>
+                <td><code>--dry-run</code></td>
+                <td>Print gzipped and raw sizes to stdout without writing the SVG file.</td>
+                <td><code>false</code></td>
+              </tr>
+              <tr>
+                <td><code>--debug</code></td>
+                <td>
+                  Write intermediate bundle artifacts to <code>export-size-debug/</code> beside the SVG output path.
+                </td>
+                <td><code>false</code></td>
+              </tr>
+              <tr>
+                <td><code>-v, --version</code></td>
+                <td>Show the installed version.</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td><code>-h, --help</code></td>
+                <td>Show CLI usage help.</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+          <h3 id="dry-run" class="tsd-anchor-link">
+            Dry Run<a href="#dry-run" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h3>
+          <p>Use <code>--dry-run</code> to check export sizes locally or in CI without modifying SVG files:</p>
+          <pre
+          ><code class="bash"><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">export-size-svg</span><span class="hl-1"> </span><span class="hl-3">--dry-run</span>
+</code><button type="button">Copy</button></pre>
+
+          <pre><code class="text">Example: @wopjs/disposable
+  *                  909 B gzip  (2697 B raw)
+  Containers
+    disposableStore  383 B gzip  ( 791 B raw)
+    disposableMap    396 B gzip  ( 816 B raw)
+    disposableOne    325 B gzip  ( 618 B raw)
+  Helpers
+    abortable        182 B gzip  ( 249 B raw)
+    join             143 B gzip  ( 162 B raw)
+</code><button type="button">Copy</button></pre>
+
+          <h3 id="debugging-bundle-output" class="tsd-anchor-link">
+            Debugging Bundle Output<a href="#debugging-bundle-output" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h3>
+          <p>
+            When a measured export is larger than expected, pass <code>--debug</code> to inspect the exact code counted
+            in each entry:
+          </p>
+          <pre
+          ><code class="bash"><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">export-size-svg</span><span class="hl-1"> </span><span class="hl-3">--debug</span>
+</code><button type="button">Copy</button></pre>
+
+          <p>This creates an <code>export-size-debug/</code> folder next to the SVG output containing:</p>
+          <ul>
+            <li><code>export-size.debug.json</code>: Full measurement results and code payloads.</li>
+            <li><code>&lt;title&gt;.bundled.js</code>: Code after esbuild bundling and Rollup tree-shaking.</li>
+            <li>
+              <code>&lt;title&gt;.minified.js</code>: Final minified code (with top-level <code>import</code>/<code
+                >export</code
+              >
+              statements removed) that gets measured.
+            </li>
+          </ul>
+          <p>Grouped entries are placed inside subdirectories named after each group.</p>
+          <h2 id="how-sizes-are-measured" class="tsd-anchor-link">
+            How Sizes Are Measured<a href="#how-sizes-are-measured" aria-label="Permalink" class="tsd-anchor-icon"
+              ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
+            >
+          </h2>
+          <p>
+            Each entry's <code>code</code> is bundled as ESM with esbuild (<code>process.env.NODE_ENV</code> set to
+            <code>&quot;production&quot;</code> and <code>__NODE__</code> set to <code>false</code>), with any
+            configured <code>externalSymbols</code> converted to external imports. Rollup then tree-shakes the result,
+            esbuild minifies it, and top-level <code>import</code>/<code>export</code> syntax is stripped before
+            measuring UTF-8 byte length (raw) and gzipped size (<code>gzip-size</code>). The SVG chart plots gzipped
+            sizes; the CLI prints both.
+          </p>
           <h2 id="options" class="tsd-anchor-link">
             Options<a href="#options" aria-label="Permalink" class="tsd-anchor-icon"
               ><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a
             >
           </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>exports</code></td>
+                <td><code>(ExportOption | ExportGroupOption)[]</code></td>
+                <td>Required</td>
+                <td>Export entries or 1-level groups to measure.</td>
+              </tr>
+              <tr>
+                <td><code>title</code></td>
+                <td><code>string</code></td>
+                <td></td>
+                <td>Optional heading rendered at the top of the SVG card.</td>
+              </tr>
+              <tr>
+                <td><code>out</code></td>
+                <td><code>string</code></td>
+                <td><code>&quot;./export-size.svg&quot;</code></td>
+                <td>Output directory or <code>.svg</code> file path.</td>
+              </tr>
+              <tr>
+                <td><code>resolveDir</code></td>
+                <td><code>string</code></td>
+                <td><code>process.cwd()</code></td>
+                <td>Base directory for resolving imports in entry <code>code</code>.</td>
+              </tr>
+              <tr>
+                <td><code>tsx</code></td>
+                <td><code>boolean</code></td>
+                <td><code>false</code></td>
+                <td>
+                  Parse entry <code>code</code> with esbuild's <code>tsx</code> loader instead of <code>ts</code>.
+                </td>
+              </tr>
+              <tr>
+                <td><code>esbuildOptions</code></td>
+                <td><code>BuildOptions</code></td>
+                <td></td>
+                <td>
+                  Additional <a href="https://esbuild.github.io/api/">esbuild options</a> (such as
+                  <code>platform</code>, <code>target</code>, <code>external</code>, <code>define</code>, or
+                  <code>plugins</code>).
+                </td>
+              </tr>
+              <tr>
+                <td><code>svg</code></td>
+                <td><code>SVGOptions</code></td>
+                <td></td>
+                <td>Chart sizing (<code>baselineSize</code>, <code>cardWidth</code>) and <code>theme</code> colors.</td>
+              </tr>
+            </tbody>
+          </table>
           <p>
-            See
-            <a href="https://crimx.github.io/export-size-svg/"
-              ><img src="https://img.shields.io/badge/Docs-read-%23fdf9f5" alt="Docs"></a
-            >
+            See the <a href="https://crimx.github.io/export-size-svg/">API documentation</a> for full TypeScript
+            definitions (<code>Options</code>, <code>ExportOption</code>, <code>ExportGroupOption</code>, and
+            <code>SVGOptions</code>).
           </p>
         </div>
       </div>
@@ -183,19 +412,53 @@
                   <a href="#example"><span>Example</span></a>
                 </li>
                 <li>
-                  <a href="#usage"><span>Usage</span></a>
+                  <a href="#quick-start"
+                    ><span>Quick <wbr>Start</span></a
+                  >
+                </li>
+                <li>
+                  <a href="#configuration"><span>Configuration</span></a>
                 </li>
                 <li>
                   <ul>
                     <li>
-                      <a href="#usage-in-cli"
-                        ><span>Usage in <wbr>CLI</span></a
+                      <a href="#grouping-exports"
+                        ><span>Grouping <wbr>Exports</span></a
                       >
                     </li>
                     <li>
-                      <a href="#usage-in-package"><span>Usage in package</span></a>
+                      <a href="#excluding-modules-and-shared-symbols"
+                        ><span>Excluding <wbr>Modules and <wbr>Shared <wbr>Symbols</span></a
+                      >
+                    </li>
+                    <li>
+                      <a href="#customizing-the-svg-card"
+                        ><span>Customizing the <wbr>SVG <wbr>Card</span></a
+                      >
                     </li>
                   </ul>
+                </li>
+                <li>
+                  <a href="#cli"><span>CLI</span></a>
+                </li>
+                <li>
+                  <ul>
+                    <li>
+                      <a href="#dry-run"
+                        ><span>Dry <wbr>Run</span></a
+                      >
+                    </li>
+                    <li>
+                      <a href="#debugging-bundle-output"
+                        ><span>Debugging <wbr>Bundle <wbr>Output</span></a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <a href="#how-sizes-are-measured"
+                    ><span>How <wbr>Sizes <wbr>Are <wbr>Measured</span></a
+                  >
                 </li>
                 <li>
                   <a href="#options"><span>Options</span></a>
@@ -206,7 +469,7 @@
         </div>
         <div class="site-menu">
           <nav class="tsd-navigation">
-            <a href="modules.html">export-size-svg - v0.0.10</a>
+            <a href="modules.html">export-size-svg - v0.1.0</a>
             <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
               <li>Loading...</li>
             </ul>
