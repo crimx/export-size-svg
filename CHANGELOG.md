@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.0](https://github.com/crimx/export-size-svg/compare/v0.0.10...v0.1.0) (2026-12-06)
+
+### Features
+
+* **cli:** add dry-run size reporting ([740194d](https://github.com/crimx/export-size-svg/commit/740194d0bdc5e19773772b809c76e402b75b0bfa))
+
 ## [0.0.10](https://github.com/crimx/export-size-svg/compare/v0.0.9...v0.0.10) (2026-11-30)
 
 ### Bug Fixes
