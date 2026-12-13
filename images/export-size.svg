@@ -1,196 +1,75 @@
-<svg width="350" height="396" viewBox="0 0 350 396" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="descId">
-  <title id="titleId"></title>
-  <desc id="descId"></desc>
+<svg width="350" height="396" viewBox="0 0 350 396" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="titleId descId">
+  <title id="titleId">Example: @wopjs/disposable</title>
+  <desc id="descId">Minified, gzipped export sizes: *: 909 B; Containers (disposableStore: 383 B, disposableMap: 396 B, disposableOne: 325 B); Helpers (abortable: 182 B, join: 143 B)</desc>
   <style>
     .header {
       font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
       fill: #bd93f9f5;
-      animation: fadeInAnimation 0.8s ease-in-out forwards;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
       .header { font-size: 15.5px; }
     }
-
-    @keyframes slideInAnimation {
-      from {
-        width: 0;
-      }
-
-      to {
-        width: calc(100%-100px);
-      }
-    }
-
-    @keyframes growWidthAnimation {
-      from {
-        width: 0;
-      }
-
-      to {
-        width: 100%;
-      }
-    }
-
-    .bold {
-      font-weight: 700
-    }
-
     .group-header {
       font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif;
       fill: #bd93f9f5;
     }
-
     .text {
-      font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
+      font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif;
       fill: #f8f8f2;
-    }
-
-    .stagger {
-      opacity: 0;
-      animation: fadeInAnimation 0.3s ease-in-out forwards;
-    }
-
-    #rect-mask rect {
-      animation: slideInAnimation 1s ease-in-out forwards;
-    }
-
-    .progress {
-      animation: growWidthAnimation 0.6s ease-in-out forwards;
-    }
-
-    /* Animations */
-    @keyframes scaleInAnimation {
-      from {
-        transform: translate(-5px, 5px) scale(0);
-      }
-
-      to {
-        transform: translate(-5px, 5px) scale(1);
-      }
-    }
-
-    @keyframes fadeInAnimation {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
     }
   </style>
 
   <rect x="0.5" y="0.5" rx="4.5" height="394" stroke="#e4e2e2" width="348" fill="#282a36" stroke-opacity="1" />
 
-  <g transform="translate(25, 30)">
-    <g transform="translate(0, 0)">
-      <text x="0" y="0" class="header">Example: @wopjs/disposable</text>
-    </g>
-  </g>
+  <text x="25" y="30" class="header">Example: @wopjs/disposable</text>
 
   <g transform="translate(37, 50)">
     <g transform="translate(0, 0)">
-  <g class="stagger" style="animation-delay: 100ms">
-    <text x="2" y="15" class="text">*</text>
-    <text x="253" y="34" class="text">909 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="90.9%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 400ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g transform="translate(0, 54)">
-  <g class="stagger" style="animation-delay: 250ms">
-    <rect x="-12" y="5.5" width="3" height="12" rx="1.5" fill="#bd93f9" />
-    <text x="0" y="16" class="group-header">Containers</text>
-  </g>
-</g>
-<g transform="translate(0, 78)">
-  <g class="stagger" style="animation-delay: 400ms">
-    <text x="2" y="15" class="text">disposableStore</text>
-    <text x="253" y="34" class="text">383 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="38.3%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 700ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g transform="translate(0, 118)">
-  <g class="stagger" style="animation-delay: 550ms">
-    <text x="2" y="15" class="text">disposableMap</text>
-    <text x="253" y="34" class="text">396 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="39.6%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 850ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g transform="translate(0, 158)">
-  <g class="stagger" style="animation-delay: 700ms">
-    <text x="2" y="15" class="text">disposableOne</text>
-    <text x="253" y="34" class="text">325 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="32.5%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 1000ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g class="stagger" style="animation-delay: 250ms">
-  <path d="M -10.5 78 V 182 Q -10.5 187 -5.5 187 H -3.5 M -10.5 102 Q -10.5 107 -5.5 107 H -3.5 M -10.5 142 Q -10.5 147 -5.5 147 H -3.5" fill="none" stroke="#bd93f934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g transform="translate(0, 212)">
-  <g class="stagger" style="animation-delay: 850ms">
-    <rect x="-12" y="5.5" width="3" height="12" rx="1.5" fill="#bd93f9" />
-    <text x="0" y="16" class="group-header">Helpers</text>
-  </g>
-</g>
-<g transform="translate(0, 236)">
-  <g class="stagger" style="animation-delay: 1000ms">
-    <text x="2" y="15" class="text">abortable</text>
-    <text x="253" y="34" class="text">182 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="18.2%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 1300ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g transform="translate(0, 276)">
-  <g class="stagger" style="animation-delay: 1150ms">
-    <text x="2" y="15" class="text">join</text>
-    <text x="253" y="34" class="text">143 B</text>
-
-    <svg width="238" x="0" y="25">
-      <rect rx="5" ry="5" x="0" y="0" width="238" height="8" fill="#bd93f934"></rect>
-      <svg width="14.299999999999999%">
-        <rect height="8" fill="#bd93f9" rx="5" ry="5" x="0" y="0" class="progress" style="animation-delay: 1450ms" />
-      </svg>
-    </svg>
-  </g>
-</g>
-
-<g class="stagger" style="animation-delay: 850ms">
-  <path d="M -10.5 236 V 300 Q -10.5 305 -5.5 305 H -3.5 M -10.5 260 Q -10.5 265 -5.5 265 H -3.5" fill="none" stroke="#bd93f934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-</g>
+      <text x="2" y="15" class="text">*</text>
+      <text x="253" y="34" class="text">909 B</text>
+      <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+      <rect x="0" y="25" width="216.34" height="8" rx="5" ry="5" fill="#bd93f9" />
+    </g>
+    <g transform="translate(0, 54)">
+      <rect x="-12" y="5.5" width="3" height="12" rx="1.5" fill="#bd93f9" />
+      <text x="0" y="16" class="group-header">Containers</text>
+      <g transform="translate(0, 24)">
+        <text x="2" y="15" class="text">disposableStore</text>
+        <text x="253" y="34" class="text">383 B</text>
+        <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+        <rect x="0" y="25" width="91.15" height="8" rx="5" ry="5" fill="#bd93f9" />
+      </g>
+      <g transform="translate(0, 64)">
+        <text x="2" y="15" class="text">disposableMap</text>
+        <text x="253" y="34" class="text">396 B</text>
+        <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+        <rect x="0" y="25" width="94.25" height="8" rx="5" ry="5" fill="#bd93f9" />
+      </g>
+      <g transform="translate(0, 104)">
+        <text x="2" y="15" class="text">disposableOne</text>
+        <text x="253" y="34" class="text">325 B</text>
+        <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+        <rect x="0" y="25" width="77.35" height="8" rx="5" ry="5" fill="#bd93f9" />
+      </g>
+      <path d="M -10.5 24 V 128 Q -10.5 133 -5.5 133 H -3.5 M -10.5 48 Q -10.5 53 -5.5 53 H -3.5 M -10.5 88 Q -10.5 93 -5.5 93 H -3.5" fill="none" stroke="#bd93f934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g transform="translate(0, 212)">
+      <rect x="-12" y="5.5" width="3" height="12" rx="1.5" fill="#bd93f9" />
+      <text x="0" y="16" class="group-header">Helpers</text>
+      <g transform="translate(0, 24)">
+        <text x="2" y="15" class="text">abortable</text>
+        <text x="253" y="34" class="text">182 B</text>
+        <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+        <rect x="0" y="25" width="43.32" height="8" rx="5" ry="5" fill="#bd93f9" />
+      </g>
+      <g transform="translate(0, 64)">
+        <text x="2" y="15" class="text">join</text>
+        <text x="253" y="34" class="text">143 B</text>
+        <rect x="0" y="25" width="238" height="8" rx="5" ry="5" fill="#bd93f934" />
+        <rect x="0" y="25" width="34.03" height="8" rx="5" ry="5" fill="#bd93f9" />
+      </g>
+      <path d="M -10.5 24 V 88 Q -10.5 93 -5.5 93 H -3.5 M -10.5 48 Q -10.5 53 -5.5 53 H -3.5" fill="none" stroke="#bd93f934" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
   </g>
 </svg>
