@@ -49,10 +49,10 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@types/node": "^26.6.11",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
     "@wopjs/disposable": "^0.1.19",
-    "commit-and-tag-version": "^13.5.0",
+    "commit-and-tag-version": "^13.6.3",
     "typedoc": "^0.28.20"
   },
   "dependencies": {
